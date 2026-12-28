@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c081e">
+<title>Ночная охота Кориолана · Safe Space</title>
+<link rel="preload" href="Alley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="fang.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-mode="home" aria-label="Ночная охота Кориолана">
+  <div id="view">
+    <img id="alley" src="alley.png" alt="" draggable="false">
+    <img id="narrow" src="narrow.png" alt="" draggable="false">
+    <img id="pub" src="pub.png" alt="" draggable="false">
+    <img id="cover" src="cover.png" alt="" draggable="false" fetchpriority="high">
+    <div id="shade"></div>
+  </div>
+  <canvas id="action" aria-hidden="true"></canvas>
+  <section id="home" aria-label="Главное меню">
+    <div class="brand"><i></i>SAFE SPACE<i></i></div>
+    <h1 aria-label="Ночная охота"><canvas width="170" height="76" id="wordmark"></canvas></h1>
+    <div class="caption">Кориолан в Косом переулке</div>
+    <div class="choices">
+      <button id="start" class="primary"><span data-pic="fang"></span>Начать охоту</button>
+      <button id="how" class="minor"><span data-pic="book"></span>Как играть</button>
+    </div>
+  </section>
+  <div id="best" class="metric"><span data-pic="cup"></span>Рекорд <b>0</b></div>
+  <div id="hud" hidden>
+    <div id="bits" class="metric"><span data-pic="drop"></span>Укушено <b id="score">0</b></div>
+    <div id="clock" class="metric" aria-label="Осталось времени"><span data-pic="timer"></span><b id="time">01:00</b></div>
+  </div>
+  <div id="tips" hidden></div>
+  <div id="hits" hidden></div>
+  <nav aria-label="Управление">
+    <button class="square" id="sound" title="Выключить звук" aria-label="Выключить звук"><span data-pic="sound"></span></button>
+    <button class="square" id="full" title="Во весь экран" aria-label="Во весь экран"><span data-pic="full"></span></button>
+    <button class="square" id="pause" hidden title="Пауза" aria-label="Пауза"><span data-pic="pause"></span></button>
+  </nav>
+  <div id="veil" hidden>
+    <section id="rules" class="window" role="dialog" aria-modal="true" aria-labelledby="howtitle" hidden>
+      <button class="square close" id="close" title="Закрыть" aria-label="Закрыть"><span data-pic="close"></span></button>
+      <h2 id="howtitle">Как играть</h2>
+      <p>До рассвета одна минута. Нажми на того, кто выглянул из лавки. На компьютере можно нажать клавишу с цифрой рядом с именем. За каждый удачный укус даётся одно очко.</p>
+      <div class="rule"><canvas id="necIcon" width="32" height="30"></canvas><div><strong>Морвран</strong><br>Укусишь некроманта — проиграешь.</div></div>
+      <div class="rule"><canvas id="aurIcon" width="67" height="30"></canvas><div><strong>Виктор, Джон и Ноа</strong><br>Укусишь любого из троих — в Азкабан.</div></div>
+      <div class="rule"><canvas id="gidIcon" width="32" height="30"></canvas><div><strong>Гидеон</strong><br>Выберешь его — закончите ночь за кружкой в «Дырявом котле».</div></div>
+      <button class="primary" id="got"><span data-pic="fang"></span>Начать охоту</button>
+    </section>
+    <section id="paused" class="window" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+      <div class="brand"><i></i>SAFE SPACE<i></i></div>
+      <h2 id="pauseTitle">Пауза</h2>
+      <div id="pauseInfo"></div>
+      <p>Обходи стороной Морврана, Виктора, Джона и Ноа. Гидеон зовёт в паб.</p>
+      <button class="primary" id="resume">Продолжить</button>
+      <button class="minor" id="again">Начать заново</button>
+      <button class="minor" id="quit">В главное меню</button>
+    </section>
+  </div>
+  <section hidden id="result" aria-live="polite">
+    <div class="outcome">
+      <div class="brand"><i></i><span id="endingTag"></span><i></i></div>
+      <h2 id="endingTitle"></h2>
+      <div id="endingLine"></div>
+    </div>
+    <div class="options">
+      <div class="stats"><span data-pic="drop"></span>Укушено <b id="total"></b><span data-pic="cup"></span><span id="record">Рекорд</span> <b id="newBest"></b></div>
+      <button id="retry" class="primary"><span data-pic="restart"></span>Ещё раз</button>
+      <button id="back" class="minor">В главное меню</button>
+    </div>
+  </section>
+</main>
+<audio id="song" loop preload="auto" src="night.mp3"></audio>
+<script src="sprites.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
